@@ -1,0 +1,124 @@
+\documentclass{article}
+
+% page layout and typesetting
+\usepackage[letterpaper, textwidth=5.0in, textheight=9.0in]{geometry}
+\addtolength{\topmargin}{0.2in}
+\usepackage{setspace}
+\setstretch{1.08}
+\sloppy\sloppypar\raggedbottom\frenchspacing
+\pagestyle{myheadings}
+\markright{\sffamily Hogg / Intensity rant and combining images}
+\newcommand{\figref}[1]{\figurename~\ref{#1}}
+
+\begin{document}
+In my view, an imaging device in the focal plane of a telescope (or of an instrument on a telescope, including any spectroscopic instrument) measures the specific intensity $I_\nu$.
+Actually I am happy with $\nu\,I_\nu$ or $\lambda\,I_\lambda$ or $I_\nu/(h\,\nu)$ or any other equivalent quantity.
+These specific intensity quantities are functions of position, time, frequency (or photon energy), and angles.
+They tell you how much energy (or how many photons) is expected to impact your detector per unit time per unit area per unit angle per unit frequency (or log of frequency or wavelength or energy).
+
+This quantity---the specific intensity---is of great physical importance.
+It is almost directly the square of the quantum-mechanical wave function for the photon.
+It is also the quantity that is conserved in electromagnetism and general relativity, in a transparent medium.
+It is conserved for the same reason (unitarity) that phase-space density is conserved in classical mechanics.
+That is, not only is the specific intensity the thing that is measured by a telescope, it is the thing \emph{we most want to measure}.
+
+I believe that it is the specific intensity that is being measured by an imager, no matter what the detector technology.
+Whether you are doing interferometry with a radio array, counting photons with a photomultiplier, heating up a bolometer, reading out a charge-coupled device (CCD), or [insert high-energy technology here], fundamentally you are measuring the specific intensity at (or near) the detector surface.
+This sensible view, it turns out, is a ``hot take,'' at least in optical astronomy.
+
+In optical astronomy, many think of telescopes (especially large ones) as being ``photon buckets'' (see, for example, \cite{photonbucket}) that collect lots and lots of photons.
+It is incumbent on the designer of instrumentation to preserve or save or collect as many of these precious photons as possible.
+The astronomers who think this way also want to make sure any operation they do on their data conserves or preserves photons.
+And this is understandable:
+If what we are doing is collecting photons, then photons we must honor and preserve.
+
+However, we are not collecting photons with our big telescope apertures.
+Indeed, photons do not really exist at the entrance aperture of a big telescope (or a small one, or a radio dish) \emph{at all}.
+In the standard (not at all radical) view of quantum mechanics,
+photons are created by wave-function collapse at the surface of any photon-counting detector through (usually) the photo-electric effect.
+It is at the surface of the detector that the first classical measurement of the electromagnetic field is made.
+There are not photons raining down into the telescope!
+The telescope is irradiated by the specific intensity field, and this quantum wave function collapses into photons at the surfaces of the CCD pixels, or in the near field of the antennae or receivers or bolometers.
+
+How can I be so confident?
+Recall the two-slit experiment of undergraduate physics:
+If the photons are classically measured before they go through the slits, their wave functions collapse, and no interference pattern is formed (see, for example, \cite{twoslit}).
+If no classical measurement is made, the electromagnetic field does not collapse into photons,
+an interference pattern is formed, and photons only can be counted at the interference screen where the clasical measurement is made.
+That is, when a two-slit interference pattern is successfully made, the electromagnetic field is a coherent quantum superposition of all wave functions of all the possible photons, right until the surface of the detector.
+
+I submit to you \figref{fig:diffractionspikes}.
+This shows some images of stars taken with telescopes that you may already know and love.
+In each case, the star shows diffraction spikes.
+Diffraction spikes are an interference effect, not a geometric optics effect.
+Indeed you can't get diffraction spikes with geometric optics,\footnote{%
+Actually, I hate to admit this here, but there \emph{is} a way to hack a geometric-optics calculation involving photons to deliver approximations of diffraction spikes.
+It involves deflecting photons stochastically in proportion to their closest approach to an edge of the aperture.
+This trick was used in the forward simulations built by the \textsl{LSST} Project (\cite{lsstsims}) to produce realistic looking images with realistic diffraction spikes.
+But the fact that this approach is such a hack makes this an exception that proves my rule.}
+and diffraction spikes hide within them two-slit-like rainbow patterns.
+
+Furthermore, we learn (and we will discuss more below) that the ideal point-spread function of a telescope is related to the Fourier transform of the aperture (see, for example, \cite{fourieroptics}).
+How is this fact derived?
+It is derived by assuming that the telescope is illuminated with a pure plane wave with a definite direction (single wave vector $\vec{k}$).
+If you assume that the telescope is riddled with massless classical bullets coming from a definite direction, all with the same momentum $\vec{p}$, you do not compute any such Airy pattern and certainly not diffraction spikes.
+Since the best telescopes do indeed produce Airy patterns in their point-spread functions (and more remarkable structures; see \figref{fig:psfs} for examples),
+it must be that the telescope is, to very good approximation, illuminated with a wave, not particles.
+
+The sensible reader asks:
+Why are you belaboring this wave--particle duality point that we've known about for ages?
+Partly because I'm mad!
+But also partly because I believe that bad methods of data analysis flow from thinking of the image as a collection of precisely located photon arrivals, and good methods of data analysis flow from thinking of the image as a noisy map of the intensity field.
+The noise is strictly limited by---that is, there is an unbeatable noise floor coming from---the stochastic process that collapses the electromagnetic wave function (the specific intensity) into particles (photon counts).
+This noise floor is often the limiting noise source in optical astronomy systems.
+Not so much in radio systems at present, but there are improvements every year.
+
+In case you want to get a taste of what's coming, consider the following kind of question,
+which is discussed by astronomers over coffee:
+Even though (most) CCDs are manufactured to have uniform square grids of pixels, in practice each pixel is a little off-square and has within-pixel (intrapixel?) variations.
+In some labs, this can even be measured by scanning the CCD with a laser spot and reading it out.
+Imagine an image with only a few detected photons, such as we get in x-ray astronomy.
+We might be tempted to ask of the image ``where in each of my CCD pixels did each of these particular photons hit?''
+But you can't answer that question!
+It doesn't have an answer.
+All we know is that the pixel converted a photon during the exposure.
+We might be able to say something about a probability distribution for the photon's intrapixel location.
+But the device does not measure photon locations any finer than the pixel locations.
+Thus there is literally no answer to the question ``where in my CCD did this photon hit?''
+It is not a thing that exists in physics, and it is not connected to any experiment you could ever do.
+You could build a finer-grained detector, but then you would have to take new data,
+and the photons would be different.
+At most you could say, by repeated experiments with different scenes on different detectors,
+something about the antenna pattern of the pixel, or maybe relative antenna patterns of different pixels.
+But you can't attribute to a photon a within-pixel location.\footnote{%
+Related to this, you can't attribute to a photon that hits your detector a within-aperture position when it entered the telescope.
+You can't know whether a photon came in on the left side or the right side of the aperture.
+Because there was no photon when the intensity was entering the telescope.}
+
+I think there is an even stronger point, which is that photons are created in a CCD pixel by a collapse
+that involves the electromagnetic specific intensity, and some details about the pixel shape, composition,
+crystal structure, and bias voltage, and probably other things.
+That interaction produces not really a photon, actually, but a liberated electron.
+That electron is not necessarily liberated at a specific location within the pixel.
+Even it is an imperfectly localizable thing.
+All that exists in our theory (or, really, in the minimal theory required to understand our detectors) is that charge builds up in the pixels, because the pixels are illuminated by electromagnetic intensity, and the build-up of that charge has a term that is (roughly) proportional to some integral of the intensity over time, over some two-dimensional spatial position, some solid angle, and some frequency bandpass.
+What we will come to below is that the photon count measured in a CCD pixel provides a noisy single-point measurement of a pixel-integrated intensity.
+
+The attribution of sub-pixel locations to photons, is something that some bad methods of data analysis implicitly do.
+The best data analysis methods make use only of things that rigorously exist within the physical model in play.
+This is why data analysis is closely connected to theoretical physics and even philosophy.
+Data analysis itself is underpinned by rigorous theory,
+both on the statistics side and on the physics side.
+The latter because our ontology must be consistent our methodology.
+
+If telescopes \emph{aren't} huge photon buckets then, why do we care to build them?
+If we aren't trying to preserve the photons, why spend so much money detecting them?
+Even if your goal is to measure the specific intensity,
+the precision of your measurement will depend on how much total intensity (integrated over time, over space,
+over angle, and over frequency) you can measure.
+This total intensity is larger when you have bigger telescope apertures, larger focal planes, wider bandpasses, and longer total integration times.
+Thus bigger projects will (or should) produce much better measurements than smaller ones.
+You can say that's because they get more photons: They do, and it is!
+But the getting of photons is in the service of measuring the intensity field that delivered them.
+
+\end{document}
